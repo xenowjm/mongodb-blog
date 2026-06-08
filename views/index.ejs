@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MongoDB 블로그</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 MongoDB 블로그</h1>
+      <a href="/posts/new" class="btn btn-primary">새 글 작성</a>
+    </header>
+
+    <main>
+      <% if (posts.length === 0) { %>
+        <div class="empty">
+          <p>아직 작성된 글이 없습니다.</p>
+          <a href="/posts/new">첫 글을 작성해보세요!</a>
+        </div>
+      <% } else { %>
+        <div class="post-list">
+          <% posts.forEach(post => { %>
+            <article class="post-card">
+              <h2>
+                <a href="/posts/<%= post._id %>"><%= post.title %></a>
+              </h2>
+              <div class="meta">
+                <span>✍️ <%= post.author %></span>
+                <span>👁 <%= post.viewCount %></span>
+                <span>🕒 <%= post.createdAt.toLocaleDateString('ko-KR') %></span>
+              </div>
+              <% if (post.tags.length > 0) { %>
+                <div class="tags">
+                  <% post.tags.forEach(tag => { %>
+                    <span class="tag"># <%= tag %></span>
+                  <% }) %>
+                </div>
+              <% } %>
+              <p class="preview">
+                <%= post.content.substring(0, 100) %><%= post.content.length > 100 ? '...' : '' %>
+              </p>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+  </div>
+</body>
+</html>

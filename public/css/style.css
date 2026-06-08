@@ -1,0 +1,97 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 2px solid #00ed64;
+  margin-bottom: 30px;
+}
+
+header h1 a { text-decoration: none; color: #333; }
+header h1   { font-size: 1.8rem; }
+
+/* 버튼 */
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.9rem;
+}
+.btn-primary { background: #00ed64; border-color: #00ed64; color: #000; font-weight: bold; }
+.btn-danger  { background: #ff4444; border-color: #ff4444; color: #fff; }
+.btn:hover   { opacity: 0.85; }
+
+/* 글 목록 */
+.post-list   { display: flex; flex-direction: column; gap: 16px; }
+
+.post-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.post-card h2 a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 1.2rem;
+}
+.post-card h2 a:hover { color: #00aa44; }
+
+.meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: #888;
+  margin: 8px 0;
+}
+
+.tags        { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.tag         { background: #e8fff0; color: #00aa44; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; }
+.preview     { color: #555; font-size: 0.95rem; margin-top: 8px; }
+
+/* 글 상세 */
+.post-detail { background: #fff; border-radius: 10px; padding: 30px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.post-detail h2 { font-size: 1.6rem; margin-bottom: 12px; }
+.content     { margin-top: 24px; line-height: 1.8; white-space: pre-wrap; }
+.post-actions { display: flex; gap: 8px; margin-top: 24px; }
+
+/* 폼 */
+.post-form   { background: #fff; border-radius: 10px; padding: 30px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.form-group  { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; }
+.form-group small { font-weight: normal; color: #888; }
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group textarea:focus { outline: none; border-color: #00ed64; }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.empty { text-align: center; padding: 60px 0; color: #888; }
+.empty a { color: #00aa44; }
